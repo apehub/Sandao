@@ -57,9 +57,9 @@ function playEvent(type,z,dead,finish){
     wind(z.d);return;
   }
   if(type==='early'){say('稍早',27);return}
-  if(type==='miss'||type==='open'){say(type==='open'?'露出破绽':'打空',48);wind(z);return}
+  if(type==='miss'||type==='open'){say(type==='open'?'露出破绽':'打空',48);wind(z);sfxMiss(z);return}
   if(type==='hurt'){
-    impact=g.tick;force=1.19;panDir=-z.side;say('中招',56);snd(168,41,.23,.82,panDir,'triangle');snd(3270,133,.18,.68,panDir,'air');return;
+    impact=g.tick;force=1.19;panDir=-z.side;say('中招',56);snd(168,41,.23,.82,panDir,'triangle');snd(3270,133,.18,.68,panDir,'air');sfxHurt(panDir);return;
   }
   if(type!=='hit')return;
   const a=z,e=a.e,m=TECH[a.name],hard=a.hard,k=(hard?1.13:.86)*m[9];
@@ -69,7 +69,7 @@ function playEvent(type,z,dead,finish){
   // this pose instead of snapping to a preset, so the strike never visually detaches.
   const contactPose=foePose(e);
   effects.push({x,y,d:a.d,hard,k,finish,dead,born:g.world,mark:g.tick,dust,foe:{...e,run:false,wind:0,stun:0,swing:0,fly:true},ex:g.x+e.g*a.d,vx:m[6]*a.d*(.97+.07*fxRand()),vy:m[7],spin:m[8]*a.d,tech:a.name,contactPose});
-  say(finish?'定局':!dead?'破架':e.left<=28?'截击':a.name,44);smack(a,hard,!dead);
+  say(finish?'定局':!dead?'破架':e.left<=28?'截击':a.name,44);smack(a,hard,!dead);sfxHit(hard,finish,a.d,a.name);
 }
 // The foe's visible pose right now, used as the starting point of the reaction.
 function foePose(e){return {g:e.g,side:e.side,scale:e.scale,kind:e.kind,run:e.run,stride:e.stride,stun:e.stun,swing:e.swing,wind:e.wind,id:e.id}}
@@ -197,7 +197,7 @@ function advance(now){
 }
 function press(d){
   if(!ready||guide||paused||replay||g.end||!$('panel').hidden)return;
-  unlock();const now=performance.now();if(!shown){shown=running=true;nowAt=now;sync()}else advance(now);
+  unlock();if(!sfxReady)sfxUnlock();const now=performance.now();if(!shown){shown=running=true;nowAt=now;sync()}else advance(now);
   if(!running)return;g.key(d);lastPose=posture();render();
 }
 function view(v){style=v;sync();render();if(!$('panel').hidden)panel()}
@@ -205,7 +205,7 @@ function playback(){
   if(guide||!ready||replay&&running)return;
   if(!replay&&shown){advance(performance.now());archive=record()}
   let tape=replay||archive;if(!tape){const keep=rate;rate=1;example=sample();rate=keep;tape=example}else style^=1;
-  unlock();reset(tape);if(tape.duration===0)finish();
+  unlock();if(!sfxReady)sfxUnlock();reset(tape);if(tape.duration===0)finish();
 }
 function restart(){if(guide||!ready)return;if(shown&&!replay&&g.keys.length&&g.tick>0)archive=record();reset()}
 function toggle(){

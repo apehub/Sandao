@@ -10,10 +10,10 @@ const stage=paint?gfx.createCanvas(1440,685):element();if(paint){for(let n of ['
 el.stage=stage;
 for(const m of page.matchAll(/id="([^"]+)"/g))el[m[1]]??=element();
 const doc={...element(),hidden:false,getElementById(k){assert.ok(el[k],'No element '+k);return el[k]}};
-const audioNode=()=>{let param={setValueAtTime:nop,exponentialRampToValueAtTime:nop};return {frequency:param,threshold:{},attack:{},release:{},ratio:{},gain:param,pan:{},Q:{},connect:nop,disconnect:nop,start:t=>audioCalls.push(t),stop:nop}};
-class AC{constructor(){this.sampleRate=44100;this.currentTime=0}createBuffer(){return {getChannelData:()=>new Float32Array(512)}}}
+const audioNode=()=>{let param={setValueAtTime:nop,exponentialRampToValueAtTime:nop};return {frequency:param,threshold:{},attack:{},release:{},ratio:{},gain:param,pan:{},Q:{},playbackRate:{},connect:nop,disconnect:nop,start:t=>audioCalls.push(t),stop:nop}};
+class AC{constructor(){this.sampleRate=44100;this.currentTime=0}createBuffer(){return {getChannelData:()=>new Float32Array(512)}}decodeAudioData(buf,ok){ok({getChannelData:()=>new Float32Array(1),duration:buf.byteLength/44100})}}
 for(const key of ['createDynamicsCompressor','createGain','createBufferSource','createStereoPanner','createBiquadFilter','createOscillator'])AC.prototype[key]=audioNode;
-const env={console,events,window:{...element(),AudioContext:AC},document:doc,performance:{now:()=>now},requestAnimationFrame:nop,devicePixelRatio:1,assert,inc:n=>now+=n,audioCalls,el,save:n=>fs.writeFileSync(path.join(__dirname,'feel-'+n+'.jpg'),stage.toBuffer('image/jpeg',95))};
+const env={console,events,window:{...element(),AudioContext:AC},document:doc,performance:{now:()=>now},requestAnimationFrame:nop,devicePixelRatio:1,assert,inc:n=>now+=n,audioCalls,el,atob:s=>Buffer.from(s,'base64').toString('binary'),save:n=>fs.writeFileSync(path.join(__dirname,'feel-'+n+'.jpg'),stage.toBuffer('image/jpeg',95))};
 vm.createContext(env);
 (async()=>{
   const cut=js.indexOf('const $='),boot=js.indexOf('Promise.all(Object.values');
@@ -30,6 +30,9 @@ vm.createContext(env);
     pass(5);g.key(-d);assert.ok(g.log.some(ev=>ev[1]==='ignore'));
     while(!g.hit)pass(1);assert.equal(g.hit,1);assert.equal(g.hurt,0);
     console.log('No pre-cache: mid-attack press ignored, first hit landed');
+    // Sampled SFX: bank must be decoded by now, and the hit must have fired the sampled layer.
+    assert.ok(sfxReady,'SFX bank should be decoded');const bankN=Object.keys(sfxBank).length;assert.ok(bankN>=12,'SFX bank too small: '+bankN);
+    assert.ok(sfxPlayed>0,'Sampled SFX did not fire on the first hit');console.log('Sampled SFX decoded (%d clips) and fired on hit',bankN);
     // §6 halt: after a hit, enemies slow; next press restores.
     assert.ok(g.haltSpeed<1||g.haltLeft>0);g.key(d);assert.equal(g.haltSpeed,1);
     console.log('Halt engaged then released by next press');

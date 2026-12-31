@@ -29,3 +29,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .workbuddy/arena_test/feel-contact.json
+
+# Extracted OFDP2 audio (reference only, never commit)
+.workbuddy/ofdp_sfx/
+.workbuddy/sfx_src/
+.workbuddy/sfx_web/

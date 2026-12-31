@@ -43,10 +43,22 @@ prims+=between(base,'const keyFont=', 'function size()')+between(base,'function 
 prims+=between(base,'let ac,bus,noise;', '// Independent contact').replace('Math.random()', 'noiseRand()').replace('rand(.86,1.12)', '(.86+.26*audioRand())')
 prims+=between(base,'const P={','const moves=')+between(base,'function tween(', 'function arm(')+between(base,'const rigs=', 'function pose()')
 prims+=between(scene,'function star(', 'function marker(')
+# Sampled SFX from OFDP2 (extracted via UnityPy, normalized). Embedded as data URLs.
+sfx_dir=root/'.workbuddy/sfx_web'
+sfx_map={'hit':'player_hit_ball.wav','flick':'flick.wav','splat':'splat_2.wav','miss':'miss.wav','yell':'yell_1.mp3','scream':'scream_1.wav',
+         'pain1':'pain_1.mp3','pain5':'pain_5.mp3','pain9':'pain_9.mp3','pain13':'pain_13.mp3','pain17':'pain_17.mp3','pain21':'pain_21.mp3','pain25':'pain_25.mp3','pain29':'pain_29.mp3','pain33':'pain_33.mp3'}
+sfx_data={}
+for k,fn in sfx_map.items():
+    p=sfx_dir/fn
+    if p.exists():
+        mime='audio/mpeg' if fn.endswith('.mp3') else 'audio/wav'
+        sfx_data[k]='data:%s;base64,%s'%(mime,base64.b64encode(p.read_bytes()).decode())
+print('sfx embedded:',len(sfx_data),'clips',sum(len(v) for v in sfx_data.values())//1024,'KB')
+sfx_js='const SFX_DATA='+json.dumps(sfx_data,separators=(',',':'))+';\n'
 import re
-for code in [prims,read('feel-core.js'),read('feel-view.js')]:
+for code in [prims,read('feel-core.js'),read('feel-view.js'),read('feel-sfx.js')]:
     stripped=re.sub(r'//[^\n]*','',code)
     assert 'Math.random' not in stripped, 'Math.random found in code'
-page=read('feel.html').replace('/*SPRITES*/',json.dumps(assets,separators=(',',':'))).replace('/*SHARED*/',prims).replace('/*ENGINE*/','/*CORE*/\n'+read('feel-core.js')+'\n/*CORE*/').replace('/*PLAY*/',read('feel-view.js'))
-assert '/*PLAY*/' not in page and '/*SPRITES*/' not in page
+page=read('feel.html').replace('/*SPRITES*/',json.dumps(assets,separators=(',',':'))).replace('/*SHARED*/',prims).replace('/*ENGINE*/','/*CORE*/\n'+read('feel-core.js')+'\n/*CORE*/').replace('/*SFX*/',sfx_js+read('feel-sfx.js')).replace('/*PLAY*/',read('feel-view.js'))
+assert '/*PLAY*/' not in page and '/*SPRITES*/' not in page and '/*SFX*/' not in page
 out=root/'Sandao_Feel.html';out.write_text(page,encoding='utf8');print(out.name,len(assets),'pieces',out.stat().st_size,'bytes')
