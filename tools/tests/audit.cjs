@@ -1,6 +1,6 @@
 // Audit for feel-core.js. Every check maps to a mechanism in docs/OFDP2战斗机制清单.md.
 const vm=require('vm'),fs=require('fs');
-const src=fs.readFileSync(__dirname+'/feel-core.js','utf8');
+const src=fs.readFileSync(__dirname+'/../../src/core/feel-core.js','utf8');
 function load(){const ctx={console};vm.createContext(ctx);vm.runInContext(src+'\n;this.Feel=Feel;this.HZ=HZ;this.RANGE=RANGE;',ctx);return ctx}
 const RANGE=366;
 function play(ctx,keys,seed=201){

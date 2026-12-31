@@ -5,7 +5,8 @@
 // on every sampled frame.
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const gfx=require('@napi-rs/canvas');
-const page=fs.readFileSync(path.join(__dirname,'../../Sandao_Feel.html'),'utf8');
+const outDir=path.join(__dirname,'out');fs.mkdirSync(outDir,{recursive:true});
+const page=fs.readFileSync(path.join(__dirname,'../../game/Sandao_Feel.html'),'utf8');
 const js=page.split('<script>')[1].split('</script>')[0];
 const nop=()=>{},ctx=new Proxy({},{get:(t,k)=>t[k]??nop});
 const element=()=>({hidden:true,dataset:{},getContext:()=>ctx,querySelector(){return this},setAttribute(k,v){this[k]=v},focus:nop,blur:nop,addEventListener(){},getBoundingClientRect:()=>({left:0,width:1440,height:685})});
@@ -91,6 +92,6 @@ vm.createContext(env);
     console.log(`skin ${skin} (${skin?'线描':'墨绘'}): hits=${R.length} neverOverlapped=${never} avgMaxOverlap=${avgMax.toFixed(0)}px`);
     R.slice(0,8).forEach(r=>{const mx=Math.max(0,...r.frames.map(f=>f.ov));const at=r.frames.find(f=>f.ov===mx);console.log(`  #${r.id} ${r.name} max=${mx}px at dt=${at?at.dt:'-'}`)});
   }
-  fs.writeFileSync(path.join(__dirname,'feel-contact.json'),JSON.stringify(out));
+  fs.writeFileSync(path.join(__dirname,'out/contact.json'),JSON.stringify(out));
   console.log('written feel-contact.json');
 })().catch(e=>{console.error(e);process.exitCode=1});

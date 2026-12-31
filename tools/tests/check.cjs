@@ -1,6 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const outDir=path.join(__dirname,'out');fs.mkdirSync(outDir,{recursive:true});
 const paint=process.argv.includes('--paint'),gfx=paint?require('@napi-rs/canvas'):null;
-const page=fs.readFileSync(path.join(__dirname,'../../Sandao_Feel.html'),'utf8');
+const page=fs.readFileSync(path.join(__dirname,'../../game/Sandao_Feel.html'),'utf8');
 const js=page.split('<script>')[1].split('</script>')[0];
 assert.ok(!page.includes('http:')&&!page.includes('https:'));
 const el={},events={},audioCalls=[];let now=1000;
@@ -13,7 +14,7 @@ const doc={...element(),hidden:false,getElementById(k){assert.ok(el[k],'No eleme
 const audioNode=()=>{let param={setValueAtTime:nop,exponentialRampToValueAtTime:nop};return {frequency:param,threshold:{},attack:{},release:{},ratio:{},gain:param,pan:{},Q:{},playbackRate:{},connect:nop,disconnect:nop,start:t=>audioCalls.push(t),stop:nop}};
 class AC{constructor(){this.sampleRate=44100;this.currentTime=0}createBuffer(){return {getChannelData:()=>new Float32Array(512)}}decodeAudioData(buf,ok){ok({getChannelData:()=>new Float32Array(1),duration:buf.byteLength/44100})}}
 for(const key of ['createDynamicsCompressor','createGain','createBufferSource','createStereoPanner','createBiquadFilter','createOscillator'])AC.prototype[key]=audioNode;
-const env={console,events,window:{...element(),AudioContext:AC},document:doc,performance:{now:()=>now},requestAnimationFrame:nop,devicePixelRatio:1,assert,inc:n=>now+=n,audioCalls,el,atob:s=>Buffer.from(s,'base64').toString('binary'),save:n=>fs.writeFileSync(path.join(__dirname,'feel-'+n+'.jpg'),stage.toBuffer('image/jpeg',95))};
+const env={console,events,window:{...element(),AudioContext:AC},document:doc,performance:{now:()=>now},requestAnimationFrame:nop,devicePixelRatio:1,assert,inc:n=>now+=n,audioCalls,el,atob:s=>Buffer.from(s,'base64').toString('binary'),save:n=>fs.writeFileSync(path.join(__dirname,'out/feel-'+n+'.jpg'),stage.toBuffer('image/jpeg',95))};
 vm.createContext(env);
 (async()=>{
   const cut=js.indexOf('const $='),boot=js.indexOf('Promise.all(Object.values');
