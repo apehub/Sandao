@@ -41,6 +41,17 @@ prims=between(base,'const $=','let gentle=')
 prims=prims[:prims.index(',rand=')]+';\n'
 prims+=between(base,'const keyFont=', 'function size()')+between(base,'function at(', '// Sound is')
 prims+=between(base,'let ac,bus,noise;', '// Independent contact').replace('Math.random()', 'noiseRand()').replace('rand(.86,1.12)', '(.86+.26*audioRand())')
+# smack() was written for MoDou's synth-only audio. Its vocal-ish sweeps (a
+# 510→98Hz "low ah", a 7550→1150Hz "high ah" and a 3-voice sine glide) now fight
+# with the real recorded cries, so strip them and keep only the impact body.
+# The guard/else-if chain is rewritten so 铁头/挑拳 keep their own colour.
+old_tail="if(b||guard){for(let i=0;i<3;i++)snd([1387,2311,3680][i]*f,[1050,1890,3420][i]*f,.31-i*.048,.16-i*.03,d,'sine',.006);snd(7550,1150,.21,.42,d,'air',0,.003,3)}else if(a.name==='铁头')"
+new_tail="if(a.name==='铁头')"
+for cut in ["snd(510,98,.216*w,.81*w,d,'air',.009,.004,.6);"]:
+    assert cut in prims, 'smack() changed upstream: '+cut
+    prims=prims.replace(cut,'')
+assert old_tail in prims, 'smack() branch changed upstream'
+prims=prims.replace(old_tail,new_tail)
 prims+=between(base,'const P={','const moves=')+between(base,'function tween(', 'function arm(')+between(base,'const rigs=', 'function pose()')
 prims+=between(scene,'function star(', 'function marker(')
 # Sampled SFX from OFDP2 (extracted via UnityPy, normalized). Embedded as data URLs.
