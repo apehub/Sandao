@@ -1,0 +1,31 @@
+# Dependencies and vendored libraries (reinstallable, hundreds of MB)
+.workbuddy/arena_lib/
+.workbuddy/ofdp_readonly_lib/
+node_modules/
+inklab/node_modules/
+.workbuddy/vidtools/PIL/
+.workbuddy/vidtools/bin/
+.workbuddy/vidtools/imageio_ffmpeg/
+.workbuddy/vidtools/imageio_ffmpeg-*.dist-info/
+.workbuddy/vidtools/numpy/
+.workbuddy/vidtools/numpy-*.dist-info/
+.workbuddy/vidtools/numpy.libs/
+.workbuddy/vidtools/pillow-*.dist-info/
+.workbuddy/vidtools/share/
+.workbuddy/vidtools/yt_dlp/
+.workbuddy/vidtools/yt_dlp-*.dist-info/
+
+# Browser session and credentials — never commit
+.workbuddy/vidtools/yt-cookies.txt
+.workbuddy/vidtools/yt-profile/
+.workbuddy/vidtools/dl/
+.workbuddy/vidtools/media.json
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.workbuddy/arena_test/feel-contact.json
