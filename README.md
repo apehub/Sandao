@@ -40,10 +40,11 @@ art/ images/          美术资产
 ## 构建
 
 ```bash
-python tools/pack.py          # → game/Sandao_Feel.html
+pip install -r tools/requirements.txt   # numpy, opencv-python, Pillow（首次）
+python tools/pack.py                    # → game/Sandao_Feel.html
 ```
 
-依赖：Python 3.10+、`numpy`、`opencv-python`、`Pillow`。打包脚本会先在 `.workbuddy/arena_lib/` 找这三个库（本机侧载位置），找不到则用系统环境。
+依赖：Python 3.10+。打包脚本会先在 `.workbuddy/arena_lib/` 找这三个库（原开发机的侧载位置），找不到就用系统环境；缺库时会提示上面的 `pip install` 命令。音效 `assets/audio/` 已随仓库入库，换机克隆后不需要任何额外资源。
 
 ## 测试
 

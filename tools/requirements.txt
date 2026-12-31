@@ -1,0 +1,8 @@
+# Python deps for tools/pack.py (build) and tools/audio/*.py (SFX prep).
+# Node deps for the test suites are in tools/package.json.
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=10.0
+
+# Only needed to rebuild assets/audio/ from the CC0 source packs:
+soundfile>=0.12

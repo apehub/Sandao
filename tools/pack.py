@@ -20,11 +20,18 @@ SRC = ROOT / 'src'
 ASSETS = ROOT / 'assets'
 OUT = ROOT / 'game' / 'Sandao_Feel.html'
 
-# numpy / cv2 live in a side-loaded lib dir so the system Python stays clean.
+# numpy / cv2 live in a side-loaded lib dir on the original dev machine so the
+# system Python stays clean. Anywhere else, install them with:
+#   pip install -r tools/requirements.txt
 ARENA_LIB = ROOT / '.workbuddy' / 'arena_lib'
 sys.path.insert(0, str(ARENA_LIB))
-import numpy as np, cv2  # noqa: E402
-from PIL import Image  # noqa: E402
+try:
+    import numpy as np, cv2  # noqa: E402
+    from PIL import Image  # noqa: E402
+except ImportError as e:
+    raise SystemExit(
+        f'{e.name} is not installed. pack.py needs numpy, opencv-python and Pillow:\n'
+        f'    pip install -r tools/requirements.txt') from None
 
 read = lambda rel: (SRC / rel).read_text(encoding='utf8')
 
