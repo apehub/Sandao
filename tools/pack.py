@@ -96,13 +96,20 @@ prims += between(scene, 'function star(', 'function marker(')
 sfx_map = {'hit': 'player_hit_ball.wav', 'flick': 'flick.wav', 'splat': 'splat_2.wav', 'miss': 'miss.wav', 'yell': 'yell_1.wav',
            'pain1': 'pain_1.wav', 'pain5': 'pain_5.wav', 'pain9': 'pain_9.wav', 'pain13': 'pain_13.wav', 'pain17': 'pain_17.wav',
            'pain21': 'pain_21.wav', 'pain25': 'pain_25.wav', 'pain29': 'pain_29.wav', 'pain33': 'pain_33.wav'}
-sfx_data = {}
+sfx_data, sfx_missing = {}, []
 for key, fn in sfx_map.items():
     p = ASSETS / 'audio' / fn
-    assert p.exists(), 'missing audio: ' + str(p)
+    if not p.exists():
+        sfx_missing.append(fn)
+        continue
     mime = 'audio/mpeg' if fn.endswith('.mp3') else 'audio/wav'
     sfx_data[key] = 'data:%s;base64,%s' % (mime, base64.b64encode(p.read_bytes()).decode())
-print('sfx embedded:', len(sfx_data), 'clips', sum(len(v) for v in sfx_data.values()) // 1024, 'KB')
+if sfx_missing:
+    print(f'WARNING: {len(sfx_missing)} audio clips missing; building a SILENT build.')
+    print('  rebuild with: python tools/audio/extract_sfx.py <OFDP2 dir>  (see README)')
+    print('  missing:', ', '.join(sfx_missing))
+else:
+    print('sfx embedded:', len(sfx_data), 'clips', sum(len(v) for v in sfx_data.values()) // 1024, 'KB')
 sfx_js = 'const SFX_DATA=' + json.dumps(sfx_data, separators=(',', ':')) + ';\n'
 
 # ---- assemble --------------------------------------------------------------
