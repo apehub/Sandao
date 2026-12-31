@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>小侠刘三刀 · 见招｜双键对照场</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body,html{margin:0;height:100%;overflow:hidden;background:#fafafa;color:#161616;font:14px 'Microsoft YaHei','PingFang SC',sans-serif;user-select:none}body{display:grid;place-items:center}main{width:min(100vw,205dvh);height:min(100dvh,76vw);min-height:260px;position:relative;display:flex;flex-direction:column;isolation:isolate}header,footer,nav,.row,.brand,.twins{display:flex;align-items:center}header,footer{justify-content:space-between;margin:0 3.4%;gap:6px}header{height:clamp(46px,9.5dvh,86px);border-bottom:1px solid #d2d2d2}footer{height:clamp(35px,7.6dvh,68px);border-top:1px solid #d2d2d2;font-size:clamp(11px,1vw,17px);color:#5a5a5a}nav{gap:clamp(2px,.6vw,12px)}.brand{gap:clamp(7px,1.3vw,24px);white-space:nowrap}.brand b{font:900 clamp(18px,2.1vw,40px) KaiTi,STKaiti,serif;letter-spacing:.09em;transform:skew(-9deg)}.brand span{color:#777;letter-spacing:.17em;font-size:clamp(11px,1vw,16px);border-left:1px solid #aaa;padding-left:1.1em}.twins{border:1px solid #242424;padding:2px}.twins button{white-space:nowrap}.twins button[aria-pressed=true],button.main{background:#151515;color:white}button{font:600 clamp(12px,1.05vw,18px) 'Microsoft YaHei',sans-serif;min-height:31px;cursor:pointer;padding:.48em .78em;border:0;background:none;color:#222;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:.42em}button:hover:not(:disabled){background:#e2e2e2;color:#111}button:focus-visible{outline:2px dotted #111;outline-offset:3px}button:disabled{opacity:.45;cursor:default}svg{width:1.36em;height:1.36em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#sound[data-off=true] .rings,#sound[data-off=false] .muted{display:none}.game{position:relative;flex:1;min-height:0}canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;outline:0}#status{color:#222;font-weight:600;letter-spacing:.05em}#how{font-weight:500;padding-right:0;font-size:inherit}#how:hover{background:transparent;text-decoration:underline}.row{gap:.7em;justify-content:center;flex-wrap:wrap}#panel,#guide{position:absolute;inset:0;background:rgba(250,250,250,.95);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,2vh,23px);text-align:center}h1{font:900 clamp(36px,min(7vw,12vh),122px)/1.2 KaiTi,STKaiti,serif;letter-spacing:.1em;transform:skew(-9deg) rotate(-3deg);margin:0}#detail{font-size:clamp(12px,1.3vw,22px);line-height:1.9}#tag{font-weight:600;letter-spacing:.16em;font-size:clamp(12px,1.1vw,18px)}.row button{padding:.75em 1.4em;border:1px solid #181818}.paper{max-width:min(750px,90%);max-height:94%;overflow:auto;text-align:left;line-height:1.8;padding:0 12px 15px;user-select:text}.paper h2{font:900 clamp(26px,3vw,40px) KaiTi,serif;margin:.4em 0}.paper h3{font-size:1.06em;border-bottom:1px solid #ccc;padding-bottom:3px;margin:1em 0 .4em}.paper p{margin:.3em 0}.paper small{color:#555}.paper .row{margin-top:1.1em}.paper strong{color:#090909}#orient{display:none}[hidden]{display:none!important}
+@media(max-width:940px){.brand span,.extra{display:none}button{padding:.4em .55em}header,footer{margin:0 2%}}
+@media(max-width:660px){.brand b{font-size:16px}.twins button{font-size:11px;min-height:24px}.brand b,.hideSmall,#fs{display:none}header{justify-content:center}button{padding:.3em .43em}nav{gap:3px}#guide .paper{font-size:12px}#roles{display:none}}
+@media(orientation:portrait){#orient{position:absolute;top:calc(100% + 15px);width:100%;display:block;text-align:center;color:#555;font-size:13px}main{height:81vw;min-height:0}header{height:40px}footer{height:30px}#guide{position:fixed}#panel{gap:7px}#detail{font-size:11px;line-height:1.4}h1{font-size:29px}.row button{padding:.33em .65em}}
+</style></head><body><main id="arena">
+<header><div class="brand"><b>小侠刘三刀</b><span>徒手过招</span></div><nav aria-label="对照与控制">
+<div class="twins" aria-label="切换刘三刀造型 V"><button id="g2" aria-pressed="true">A　墨绘</button><button id="line" aria-pressed="false">B　线描</button></div>
+<button id="playback" title="切换造型并回看上一局 P"><svg viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 1 9M4 3v6h6"/><path d="m10 9 5 3-5 3z"/></svg><span class="hideSmall">换人回看</span></button>
+<button id="tempo" title="切换标准或舒缓速度，重新开局">1.0×</button>
+<button id="sound" aria-label="音效 M" title="音效 M" data-off="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="rings" d="M16 8q3 4 0 8m3-11q6 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="restart" title="原阵重打 R" aria-label="重打"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="fs" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="pause" title="暂停 空格" aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></svg></button></nav></header>
+<div class="game"><canvas tabindex="0" id="stage" aria-label="黑色指示亮起时，按 A 或 D，也可以点击画面左右两侧。">请使用支持 Canvas 的浏览器</canvas></div>
+<footer><span id="status">准备就绪</span><span id="roles">V 切换造型　<span class="extra">·　空格 暂停　·　R 重打　·　</span>P 换人回看</span><button id="how">规则与对照方法　↗</button></footer>
+<section id="panel" hidden><div id="tag"></div><h1 id="heading"></h1><div id="detail"></div><div class="row"><button id="resume" class="main">继续</button><button id="compare">换人回看</button><button id="again">原阵重打</button></div></section>
+<section id="guide" hidden><div class="paper"><h2>见招 · 试打说明</h2>
+<p>盯住脚下两侧的墨线。哪侧变黑就打哪侧，两侧都黑时先处理头顶出现「!」的对手。菱形表示还要打几下。键盘用 A / D 或左右方向键，触屏点左右半屏。</p>
+<p>看准再打。空挥会露出破绽；短时间再次打空，对侧敌人可能抢攻。破绽期间继续按空侧会推迟恢复。等有敌人一侧的按键重新变黑，再按下反击。刚好早了一点只提示「稍早」，不会帮你补打。觉得太快，开局前改用 0.8×。</p>
+<h3>怎么判断是不是人物造型的问题？</h3>
+<p><strong>先打 A，再按 P。</strong>回看复用这一局的每次按键，只更换刘三刀：A 为 G2 黑白动画版，B 为极简线条 V2。两者共用骨架、招式、敌人、镜头和声音。回看不接受攻击键，结束时核对战斗记录与状态。也可按 V 随时切换。</p>
+<p>先比较拳脚是否看得清、接触有没有力量，再用 B 亲手重打，比较转身是否跟手。初始「示范」只用于看动作，不算个人成绩。记录只保留在本页内，刷新后清空。</p>
+<h3>这一局测什么？</h3>
+<p>四段各 14 人。先读方向，再做同侧连打和回身；后段缩短入场间隔，穿插必须补击的对手。入场、进入攻击范围、真正出手分别计时。此为独立设计的试验场，不是参考游戏的关卡或实测时序。</p>
+<p>对照顺序：先只换模型；若两版都显得轻，再固定造型分别试接触姿势、停顿、音效、来敌间隔。任何一次回放校验不同，先排查记录，不做造型结论。</p>
+<div class="row"><button id="motion">震动：开</button><button id="close" class="main">回到试打</button></div></div></section>
+<div id="orient">横屏能看清两侧来敌</div></main>
+<script>'use strict';const sprites=/*SPRITES*/;
+/*SHARED*/
+/*ENGINE*/
+/*PLAY*/
+</script></body></html>

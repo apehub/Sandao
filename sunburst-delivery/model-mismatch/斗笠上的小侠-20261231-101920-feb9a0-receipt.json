@@ -1,0 +1,18 @@
+{
+  "source": "首次单张测试的脱敏记录；首次客户端仅保留模型标识集合，未保留模型字段位置。",
+  "request_id": "6332f4847e52f9ebb1c372702d5a39a5",
+  "requested_model": "gpt-image-2.6-sunburst",
+  "mode": "generate",
+  "n": 1,
+  "references": 0,
+  "quality": "low",
+  "size": "1024x1024",
+  "http": 200,
+  "seconds": 31.39,
+  "reported_models": ["gpt-image-2-codex", "gpt-image-2.6-sunburst"],
+  "model_fields": null,
+  "model_status": "mismatch",
+  "size_matches": false,
+  "files": [{"name": "斗笠上的小侠-model-mismatch-20261231-101920-feb9a0-01.png", "size": "1254x1254", "bytes": 1041839}],
+  "verification": "图片接口可用；没有足够依据确认上游绘图模型为 Sunburst。请按 request_id 核实对外别名、上游图像模型与尺寸映射。"
+}

@@ -1,0 +1,23 @@
+const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const file=process.argv[2]||'Sandao_MoDou.html';const root=path.resolve(__dirname,'../..');const h=fs.readFileSync(path.resolve(root,file),'utf8');const src=h.split('<script>')[1].split('</script>')[0];
+let t=500,ctx=new Proxy({},{get:()=>()=>{}}),dom={};let env={console,resetTime:()=>{t=500},performance:{now:()=>t},inc:v=>t+=v,document:{getElementById:k=>dom[k]??(dom[k]={dataset:{},getContext:()=>ctx,getBoundingClientRect:()=>({width:1440,height:810})})},devicePixelRatio:1};vm.createContext(env);
+// Only the in-memory test copy carries the key-down time through the single slot.
+const patched=src.slice(0,src.indexOf('Promise.all(Object.values')).replaceAll('buffer={d,e}', 'buffer={d,e,issued:lastPress}').replace('if(t)start(b.d,t)', 'if(t)start(b.d,t,b.issued)');
+if(patched.split('issued:lastPress').length!==4||!patched.includes('start(b.d,t,b.issued)'))throw Error('Unexpected buffer code');
+vm.runInContext(patched+`
+let sd;Math.random=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return sd/4294967296};ready=true;silent=true;size();const initialRender=render;const origLand=land,origStart=start;let log=[],lastPress=0;start=(d,e,issued=lastPress)=>{origStart(d,e);if(e){p.action.issued=issued;p.action.startedAt=performance.now()}};land=a=>{if(!Number.isFinite(a.issued)||a.startedAt<a.issued)throw Error('Invalid press time');log.push([performance.now(),a.d,a.e.id,a.name,performance.now()-a.issued,+(a.d*(a.end-a.start)).toFixed(1),a.counter,a.startedAt-a.issued]);origLand(a)};
+const pct=(a,k)=>a.length?a.slice().sort((u,v)=>u-v)[Math.floor(k*(a.length-1))]:null;
+function run(seed,policy,period,display=0,steps=2){sd=seed;resetTime();log=[];gentle=display===2;render=display?initialRender:()=>{};reset();let next=0,raw=0,free=0,dual=0,single=0,forced=0,wait=0,worst=0,ord=[],initial=performance.now(),phase=-1,elapsed=0;
+ for(let f=0;f<50000/steps&&!finished&&!finalTimer;f++){
+ let lt=inRange(-1),rt=inRange(1),busy=p.action&&!p.action.landed&&!p.action.fail;elapsed=performance.now()-initial;
+ if(!busy&&stop<=0&&p.lock<=0&&p.hurt<=.12&&!buffer){free+=steps;if(lt&&rt)dual+=steps;else if(lt||rt)single+=steps;else forced+=steps;if(lt||rt)wait=0;else{wait+=steps;worst=Math.max(wait,worst)}}else wait=0;
+ if(elapsed>=next){let d=0;if(policy==='auto'){if(lt||rt)d=lt&&rt?Math.abs(p.x-lt.x)<Math.abs(p.x-rt.x)?-1:1:lt?-1:1}else if(policy==='switch')d=raw%2===0?1:-1;else if(policy==='side')d=1;else if(policy==='repeat')d=raw%4<2?1:-1;else if(policy==='react'){const state=lt&&rt?3:lt?1:rt?2:0;if(!state){phase=-1}else if(phase<0){phase=elapsed}else if(elapsed-phase>=period){d=lt&&rt?Math.abs(p.x-lt.x)<Math.abs(p.x-rt.x)?-1:1:lt?-1:1;phase=-1}}if(d){ord.push([elapsed,d]);lastPress=performance.now();press(d);raw++;next=elapsed+(policy==='react'?0:period)}}
+ stepTime(inc(steps));if(display)render()}
+ return {log,raw,free,dual,single,forced,worst,elapsed,down,miss,received,record,win:down===56,ord}}
+for(let [pol,gap] of [['auto',200],['react',230],['switch',200],['switch',140],['repeat',200],['side',200]]){let rows=Array.from({length:24},(_,i)=>run(201+i,pol,gap)),hits=rows.flatMap(a=>a.log),intervals=rows.flatMap(o=>o.log.slice(1).map((z,j)=>z[0]-o.log[j][0])),total=k=>rows.reduce((a,v)=>a+v[k],0),mean=k=>+(total(k)/rows.length).toFixed(1),quant=a=>[.5,.95,1].map(q=>pct(a,q));console.log(pol,gap,JSON.stringify({clears:rows.filter(o=>o.win).length,clean:rows.filter(o=>o.win&&!o.received).length,queued:hits.filter(h=>h[7]>0).length,queueDelay:quant(hits.map(h=>h[7])),down:mean('down'),hits:hits.length,miss:mean('miss'),hurt:mean('received'),raw:mean('raw'),medianP95MaxHit:quant(hits.map(h=>h[4])),interval:quant(intervals),backstepPct:Math.round(1000*hits.filter(h=>h[5]<-1).length/hits.length)/10,back30:hits.filter(h=>h[5]<-30).length,blockedMs:quant(rows.map(o=>o.worst)),allFreeMs:mean('free'),noTargetMs:mean('forced'),bothMs:mean('dual'),avgTime:mean('elapsed'),perfect:hits.filter(h=>h[6]).length}))}
+let x=run(201,'switch',200,1,1000/60),y=run(201,'switch',200,2,1000/60),z=run(201,'switch',200,1,1000/60);
+if(JSON.stringify(x)!==JSON.stringify(z))throw Error('Baseline did not replay');
+let n=Math.min(x.ord.length,y.ord.length);if(JSON.stringify(x.ord.slice(0,n))!==JSON.stringify(y.ord.slice(0,n)))throw Error('Unmatched inputs');
+console.log('replay identical; same input prefix',n,'60 Hz, shake vs gentle',JSON.stringify([x.log.slice(0,5),y.log.slice(0,5)]));
+let rapid=run(209,'switch',43);if(!rapid.log.some(h=>h[7]>0))throw Error('No queue measured');console.log('43ms queue probe: max queue delay',Math.max(...rapid.log.map(h=>h[7])));
+`,env);
