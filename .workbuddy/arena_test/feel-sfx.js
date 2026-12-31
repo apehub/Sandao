@@ -32,6 +32,7 @@ function sfxHit(hard,finish,d,tech){
   // ends with the hit-stop instead of dragging past it. Starts on the contact tick.
   if(sfxRand()<.78){const p=sfxPick(['pain1','pain5','pain9','pain13','pain17','pain21','pain25','pain29','pain33']);sfx(p,.62,d,.92+.16*sfxRand())}
 }
-function sfxHurt(d){sfx('yell',.9,d,.94+.12*sfxRand());sfx('scream',.5,d,1,.02)}
+// Player hurt: a short bark, same tick as the hit. Both voices are trimmed to 100ms.
+function sfxHurt(d){sfx('yell',.9,d,.94+.12*sfxRand())}
 function sfxMiss(d){sfx('miss',.7,d,.96+.08*sfxRand())}
 function sfxUnlock(){if(!ac)return;sfxLoad(SFX_DATA||{})}
