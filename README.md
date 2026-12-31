@@ -21,14 +21,15 @@ src/                  当前版本源码
 assets/
   sprites/sandao_base.json   28 片基础精灵（WebP data URL）
   characters/                刘三刀极简线条人 V2-2 原图，打包时切出 8 片身体部件
-  audio/                     14 个采样音效（不入库，见下）
+  audio/                     5 个 CC0 打击音效（入库，见下）
 tools/
   pack.py                    打包：src + assets → game/Sandao_Feel.html
   tests/audit.cjs            12 项逻辑审计（Node vm，无浏览器）
   tests/check.cjs            浏览器冒烟测试（Node vm 沙箱；--paint 出截图）
   tests/contact.cjs          像素级接触测量（@napi-rs/canvas）
-  audio/extract_sfx.py       从 OFDP2 安装目录提取 AudioClip
-  audio/prepare.py           裁剪 / 归一化音效
+  audio/build_cc0.py         从 CC0 素材库裁剪出 5 个音效（需 soundfile）
+  audio/probe_cc0.py         按声学特征给候选音效排序（选材用）
+  audio/extract_sfx.py       从 OFDP2 安装目录提取 AudioClip（研究用，不再用于构建）
   research/read_cil.py       读 OFDP2 的 CIL（机制研究用）
   research/dash_stats.py     从视频逐帧测冲刺位移（校准用）
 archive/              历史 Demo 源码与一次性探索脚本，只读
@@ -59,17 +60,25 @@ node tests/contact.cjs        # 像素：每次命中玩家与敌人轮廓必须
 
 ## 音效
 
-`assets/audio/` 不入库：这 14 个片段提取自《One Finger Death Punch 2》，是参考素材，不可再分发。本机重建：
+`assets/audio/` 的 5 个音效全部是 **CC0 公有领域**素材，随仓库一起提交，换机即可构建，不需要任何外部资源。来源与许可证全文见 `assets/audio/LICENSE.txt`：
+
+| 文件 | 来源 | 用途 |
+|---|---|---|
+| `hit.wav` | Kenney Impact Sounds · impactSoft_medium_000 | 轻击 |
+| `splat.wav` | Kenney Impact Sounds · impactPunch_heavy_002 | 重击 / 终结主体 |
+| `flick.wav` | Thwack Sounds · thwack-10 | 终结表层脆响 |
+| `thud.wav` | Kenney Impact Sounds · impactPunch_heavy_003 | 玩家受击 |
+| `miss.wav` | Kenney Foley Sounds · woosh1 | 空挥 |
+
+没有任何人声惨叫——命中反馈全靠打击音。缺音效时 `pack.py` 会打静默版并警告，不会中止。
+
+要从源重建（需要 `pip install soundfile`，再从 kenney.nl / opengameart.org 下载上述三个包）：
 
 ```bash
-pip install UnityPy
-python tools/audio/extract_sfx.py "D:/SteamLibrary/steamapps/common/One Finger Death Punch 2"
-python tools/audio/prepare.py norm player_hit_ball flick splat_2
-python tools/audio/prepare.py trim 0.2
-python tools/audio/prepare.py trim 100ms yell_1 miss
+python tools/audio/build_cc0.py <Impact目录> <Foley目录> [<Thwack/PCM目录>]
 ```
 
-没有音效时 `pack.py` 会在 `assert p.exists()` 处停下——这是故意的，防止打出一个哑巴版本。要临时跳过，把 `pack.py` 里 `sfx_map` 注释掉即可。
+选材时用 `tools/audio/probe_cc0.py` 按起振速度、低频占比、衰减时长排序，保证"短促、厚实"的打击感是可复现的。
 
 ## 设计约束
 

@@ -20,7 +20,3 @@ Thumbs.db
 # Build and test scratch
 tools/tests/out/
 archive/sfx_src/
-
-# Audio extracted from OFDP2 — reference material, do not redistribute.
-# Rebuild with tools/audio/extract_sfx.py + trim_pain.py (see README).
-assets/audio/*.wav

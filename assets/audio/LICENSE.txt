@@ -1,0 +1,41 @@
+assets/audio/ — sound effect licensing
+======================================
+
+Every clip in this directory is Creative Commons Zero (CC0 1.0), public domain.
+No attribution is required; it is given here for provenance.
+
+  CC0 1.0 Universal  https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Sources
+-------
+  hit.wav     impactSoft_medium_000.ogg    Kenney Impact Sounds 1.0
+  splat.wav   impactPunch_heavy_002.ogg    Kenney Impact Sounds 1.0
+  flick.wav   thwack-10.wav                Thwack Sounds 1.0 (Jordan Irwin / AntumDeluge)
+  thud.wav    impactPunch_heavy_003.ogg    Kenney Impact Sounds 1.0
+  miss.wav    woosh1.ogg                    Kenney Foley Sounds 1.0
+
+  Kenney Impact Sounds  https://kenney.nl/assets/impact-sounds   (19-12-2019)
+  Kenney Foley Sounds   https://kenney.nl/assets/foley-sounds
+  Thwack Sounds         https://opengameart.org/content/thwack-sounds
+
+
+Original license texts
+----------------------
+Kenney Impact Sounds (1.0) / Kenney Foley Sounds
+  Created/distributed by Kenney (www.kenney.nl)
+  License: (Creative Commons Zero, CC0) http://creativecommons.org/publicdomain/zero/1.0/
+  This content is free to use in personal, educational and commercial projects.
+  Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+  Donate: http://support.kenney.nl
+
+Thwack Sounds (1.0)
+  Created by Jordan Irwin (AntumDeluge)
+  Licensing: Creative Commons Zero (CC0) — full text in the upstream LICENSE.txt
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Processing
+-----------
+Clips were decoded to mono, anchored at their onset, capped in length with a
+short fade, resampled to 22.05 kHz and peak-normalised. See tools/audio/build_cc0.py.

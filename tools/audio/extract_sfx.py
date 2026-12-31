@@ -1,20 +1,21 @@
-"""Extract short mono AudioClips from an OFDP2 install into assets/audio/.
+"""Extract short mono AudioClips from an OFDP2 install (RESEARCH ONLY).
+
+NOTE: the shipped game no longer uses these clips. assets/audio/ is CC0 material
+(see build_cc0.py). This script is kept for mechanism research — hearing how the
+original paces its hit sounds — and writes to a scratch directory, not assets/.
 
 OFDP2 is a Unity game; its clips live as FSB5 (Vorbis) inside
 `*_Data/*.resource` and are indexed by `AudioClip` objects in `*.assets`.
 UnityPy resolves both, so this script only has to filter and rename.
 
     pip install UnityPy
-    python tools/audio/extract_sfx.py "D:/Steam/steamapps/common/One Finger Death Punch 2"
-
-Only the clips the game uses are written. Clips are matched by name; a name
-that differs in this build is reported and skipped.
+    python tools/audio/extract_sfx.py "D:/Steam/steamapps/common/One Finger Death Punch 2" archive/sfx_src
 """
 import os, sys, glob
 import UnityPy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'assets', 'audio')
+OUT = os.path.join(ROOT, 'archive', 'sfx_src')   # gitignored scratch, never assets/
 
 # source clip name -> output file
 WANT = {
@@ -30,7 +31,9 @@ WANT = {
 }
 
 
-def main(install):
+def main(install, out):
+    global OUT
+    OUT = out
     data = os.path.join(install, 'One Finger Death Punch 2_Data')
     if not os.path.isdir(data):
         sys.exit(f'not an OFDP2 install: {install}')
@@ -67,6 +70,6 @@ def main(install):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], os.path.abspath(sys.argv[2]) if len(sys.argv) == 3 else OUT)

@@ -5,7 +5,7 @@ double-click with no server and no external requests.
 
   src/page/feel.html     page skeleton with /*SPRITES*/ /*SHARED*/ /*ENGINE*/ /*SFX*/ /*PLAY*/ slots
   assets/sprites/        base sprite table (28 WebP pieces) + the V2 line-art sheet cut into 8 more
-  assets/audio/          14 recorded SFX, embedded as data URLs
+  assets/audio/          5 CC0 impact SFX, embedded as data URLs
   src/shared/fight.js    drawing + synth primitives inherited from the MoDou build
   src/shared/scene.js    particle primitives
 
@@ -93,9 +93,8 @@ prims += between(base, 'const P={', 'const moves=') + between(base, 'function tw
 prims += between(scene, 'function star(', 'function marker(')
 
 # ---- audio -----------------------------------------------------------------
-sfx_map = {'hit': 'player_hit_ball.wav', 'flick': 'flick.wav', 'splat': 'splat_2.wav', 'miss': 'miss.wav', 'yell': 'yell_1.wav',
-           'pain1': 'pain_1.wav', 'pain5': 'pain_5.wav', 'pain9': 'pain_9.wav', 'pain13': 'pain_13.wav', 'pain17': 'pain_17.wav',
-           'pain21': 'pain_21.wav', 'pain25': 'pain_25.wav', 'pain29': 'pain_29.wav', 'pain33': 'pain_33.wav'}
+# Five CC0 clips (see assets/audio/LICENSE.txt). Names must match feel-sfx.js.
+sfx_map = {'hit': 'hit.wav', 'splat': 'splat.wav', 'flick': 'flick.wav', 'thud': 'thud.wav', 'miss': 'miss.wav'}
 sfx_data, sfx_missing = {}, []
 for key, fn in sfx_map.items():
     p = ASSETS / 'audio' / fn
@@ -106,7 +105,7 @@ for key, fn in sfx_map.items():
     sfx_data[key] = 'data:%s;base64,%s' % (mime, base64.b64encode(p.read_bytes()).decode())
 if sfx_missing:
     print(f'WARNING: {len(sfx_missing)} audio clips missing; building a SILENT build.')
-    print('  rebuild with: python tools/audio/extract_sfx.py <OFDP2 dir>  (see README)')
+    print('  rebuild with: python tools/audio/build_cc0.py <kenney dirs>  (see README)')
     print('  missing:', ', '.join(sfx_missing))
 else:
     print('sfx embedded:', len(sfx_data), 'clips', sum(len(v) for v in sfx_data.values()) // 1024, 'KB')
