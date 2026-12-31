@@ -25,11 +25,12 @@ function sfx(name,amp=1,d=0,rate=1,delay=0){
 function sfxHit(hard,finish,d,tech){
   // Light: a short clean thud. Heavy: a wider, wetter crack. Finish: layered.
   const detune=.94+.12*sfxRand();
-  if(finish){sfx('flick',1.05,d,detune);sfx('splat',.95,d,detune*.92,.012);sfx('pain',.7,d,.9+.2*sfxRand(),.03)}
+  if(finish){sfx('flick',1.05,d,detune);sfx('splat',.95,d,detune*.92,.012)}
   else if(hard){sfx('splat',.9,d,detune);sfx('flick',.7,d,detune*1.04)}
   else sfx('hit',.85,d,detune);
-  // Foe reaction: a short cry, rotated to avoid repetition.
-  if(sfxRand()<.78){const p=sfxPick(['pain1','pain5','pain9','pain13','pain17','pain21','pain25','pain29','pain33']);sfx(p,.62,d,.92+.16*sfxRand(),.018)}
+  // Foe reaction: a short cry (trimmed to ~20% of the original, 34-107ms), so it
+  // ends with the hit-stop instead of dragging past it. Starts on the contact tick.
+  if(sfxRand()<.78){const p=sfxPick(['pain1','pain5','pain9','pain13','pain17','pain21','pain25','pain29','pain33']);sfx(p,.62,d,.92+.16*sfxRand())}
 }
 function sfxHurt(d){sfx('yell',.9,d,.94+.12*sfxRand());sfx('scream',.5,d,1,.02)}
 function sfxMiss(d){sfx('miss',.7,d,.96+.08*sfxRand())}

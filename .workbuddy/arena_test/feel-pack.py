@@ -46,7 +46,7 @@ prims+=between(scene,'function star(', 'function marker(')
 # Sampled SFX from OFDP2 (extracted via UnityPy, normalized). Embedded as data URLs.
 sfx_dir=root/'.workbuddy/sfx_web'
 sfx_map={'hit':'player_hit_ball.wav','flick':'flick.wav','splat':'splat_2.wav','miss':'miss.wav','yell':'yell_1.mp3','scream':'scream_1.wav',
-         'pain1':'pain_1.mp3','pain5':'pain_5.mp3','pain9':'pain_9.mp3','pain13':'pain_13.mp3','pain17':'pain_17.mp3','pain21':'pain_21.mp3','pain25':'pain_25.mp3','pain29':'pain_29.mp3','pain33':'pain_33.mp3'}
+         'pain1':'pain_1.wav','pain5':'pain_5.wav','pain9':'pain_9.wav','pain13':'pain_13.wav','pain17':'pain_17.wav','pain21':'pain_21.wav','pain25':'pain_25.wav','pain29':'pain_29.wav','pain33':'pain_33.wav'}
 sfx_data={}
 for k,fn in sfx_map.items():
     p=sfx_dir/fn
